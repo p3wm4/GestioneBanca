@@ -1,17 +1,5 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package gestionebanca;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/**
- *
- * @author monica ciuchetti
- */
 class Conto{
     protected int saldo;
     
@@ -20,7 +8,7 @@ class Conto{
      * 
      * @param saldo 
      */
-    public Conto(int saldo)
+    Conto(int saldo)
         {
             this.saldo=saldo;
         }
@@ -30,7 +18,7 @@ class Conto{
      * 
      * @return saldo 
      */
-    int getSaldo()
+    synchronized int getSaldo()
         {
             return saldo;
         }
@@ -40,7 +28,7 @@ class Conto{
      * 
      * @param somma 
      */
-    void deposito(int somma){
+    synchronized void deposito(int somma){
         saldo+=somma;
         System.out.println(Thread.currentThread() + " Deposito:"+somma+" saldo:"+saldo);
     }
@@ -50,7 +38,7 @@ class Conto{
      * 
      * @param somma 
      */
-    void prelievo(int somma){
+    synchronized void prelievo(int somma){
         if(saldo>=somma){
             saldo-=somma;
             System.out.println(Thread.currentThread() + " Prelievo:"+somma+" saldo:"+saldo);

@@ -1,20 +1,16 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package gestionebanca;
 
-/**
- *
- * @author monica ciuchetti
- */
+import java.util.Random;
+
 public class GestioneBanca{
     public static void main(String args[]){
         System.out.println(" [0] Apertura banca");
-        Conto contoComune = new Conto(50);
-        Cliente c1 = new Cliente(contoComune);
-        Cliente c2 = new Cliente(contoComune);
+        Conto contoComune1 = new Conto(50);
+        Conto contoComune2 = new Conto(150);
+        Cliente c1 = new Cliente(contoComune1);
+        Cliente c2 = new Cliente(contoComune1);
+        Cliente c3 = new Cliente(contoComune2);
+        Cliente c4 = new Cliente(contoComune2);
         c1.start();
         c2.start();
         try{
