@@ -1,12 +1,19 @@
 package gestionebanca;
 
+import java.io.IOException;
 import java.util.Random;
 
 public class GestioneBanca{
     public static void main(String args[]) {
         System.out.println(" [0] Apertura banca");
-        Conto contoComune1 = new Conto(50, 0001);
-        Conto contoComune2 = new Conto(150, 0022);
+        Conto contoComune1 = null;
+        Conto contoComune2 = null;
+       try {
+            contoComune1 = new Conto(50, 0001);
+            contoComune2 = new Conto(150, 0022);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         Cliente[] clienti = new Cliente[]{
                 new Cliente(contoComune1),
                 new Cliente(contoComune1),
